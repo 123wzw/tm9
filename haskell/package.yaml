@@ -1,0 +1,64 @@
+name: ucm-core
+version: 0.1.0.0
+synopsis: Unison-style Content-Addressed Code Version Control System
+description: Core implementation of a content-addressed code version control system based on Unison's ideas. Stores code by AST hash instead of text, enabling semantic diffing and merging.
+category: Development
+author: UCM Team
+maintainer: ucm@example.com
+copyright: 2026 UCM Team
+license: MIT
+
+dependencies:
+  - base >= 4.14 && < 5
+  - text >= 1.2
+  - bytestring >= 0.10
+  - containers >= 0.6
+  - mtl >= 2.2
+  - transformers >= 0.5
+  - cryptohash-sha256 >= 0.11
+  - hashable >= 1.3
+  - cereal >= 0.5
+  - sqlite-simple >= 0.4
+  - directory >= 1.3
+  - filepath >= 1.4
+  - megaparsec >= 9.0
+  - parser-combinators >= 1.3
+  - aeson >= 1.5
+  - generic-deriving >= 1.14
+  - conduit >= 1.3
+  - conduit-extra >= 1.3
+  - resourcet >= 1.2
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - UCM.AST
+    - UCM.Parser
+    - UCM.StreamingParser
+    - UCM.HashComputer
+    - UCM.Storage
+    - UCM.Merge
+    - UCM.History
+  other-modules: []
+
+executables:
+  ucm-core:
+    main: Main.hs
+    source-dirs: app
+    dependencies:
+      - ucm-core
+
+tests:
+  ucm-test:
+    main: Test.hs
+    source-dirs: test
+    dependencies:
+      - ucm-core
+      - tasty >= 1.4
+      - tasty-hunit >= 0.10
+      - tasty-quickcheck >= 0.10
+
+default-extensions:
+  - OverloadedStrings
+  - DeriveGeneric
+  - DeriveAnyClass

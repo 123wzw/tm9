@@ -1,0 +1,28 @@
+module Math where
+
+plus : Int -> Int -> Int;
+plus x y = x + y;
+
+minus : Int -> Int -> Int;
+minus x y = x - y;
+
+times : Int -> Int -> Int;
+times x y = x * y;
+
+dividedBy : Int -> Int -> Int;
+dividedBy x y = if y == 0 then 0 else x / y;
+
+squared : Int -> Int;
+squared x = times x x;
+
+cubed : Int -> Int;
+cubed x = times x (squared x);
+
+fact : Int -> Int;
+fact n = if n <= 1 then 1 else times n (fact (n - 1));
+
+fib : Int -> Int;
+fib n =
+  if n <= 0 then 0
+  else if n == 1 then 1
+  else plus (fib (n - 1)) (fib (n - 2));

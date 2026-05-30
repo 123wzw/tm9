@@ -1,0 +1,56 @@
+module List where
+
+length : [Int] -> Int;
+length xs =
+  match xs with
+    [] -> 0
+    _:rest -> 1 + length rest;
+
+sum : [Int] -> Int;
+sum xs =
+  match xs with
+    [] -> 0
+    x:rest -> x + sum rest;
+
+map : (Int -> Int) -> [Int] -> [Int];
+map f xs =
+  match xs with
+    [] -> []
+    x:rest -> f x : map f rest;
+
+filter : (Int -> Bool) -> [Int] -> [Int];
+filter p xs =
+  match xs with
+    [] -> []
+    x:rest ->
+      if p x
+      then x : filter p rest
+      else filter p rest;
+
+foldl : (Int -> Int -> Int) -> Int -> [Int] -> Int;
+foldl f acc xs =
+  match xs with
+    [] -> acc
+    x:rest -> foldl f (f acc x) rest;
+
+range : Int -> Int -> [Int];
+range start end =
+  if start > end
+  then []
+  else start : range (start + 1) end;
+
+reverse : [Int] -> [Int];
+reverse xs =
+  let
+    helper acc ys =
+      match ys with
+        [] -> acc
+        z:zs -> helper (z : acc) zs
+  in
+    helper [] xs;
+
+append : [Int] -> [Int] -> [Int];
+append xs ys =
+  match xs with
+    [] -> ys
+    x:rest -> x : append rest ys;

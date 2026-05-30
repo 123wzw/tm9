@@ -1,0 +1,34 @@
+module Math where
+
+add : Int -> Int -> Int;
+add x y = x + y;
+
+subtract : Int -> Int -> Int;
+subtract x y = x - y;
+
+multiply : Int -> Int -> Int;
+multiply x y = x * y;
+
+divide : Int -> Int -> Int;
+divide x y = if y == 0 then 0 else x / y;
+
+square : Int -> Int;
+square x = multiply x x;
+
+cube : Int -> Int;
+cube x = multiply x (square x);
+
+factorial : Int -> Int;
+factorial n = if n <= 1 then 1 else multiply n (factorial (n - 1));
+
+fibonacci : Int -> Int;
+fibonacci n =
+  if n <= 0 then 0
+  else if n == 1 then 1
+  else add (fibonacci (n - 1)) (fibonacci (n - 2));
+
+isEven : Int -> Bool;
+isEven n = n % 2 == 0;
+
+isOdd : Int -> Bool;
+isOdd n = not (isEven n);
